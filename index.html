@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Inteligência Estratégica: O Horizonte das Terras Raras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* CORE SETUP */
+* { box-sizing: border-box; }
+body {
+    background-color: #050505;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 0;
+    place-items: center;
+    font-family: 'Urbanist', sans-serif;
+}
+
+.slide-container {
+    background-color: #0f172a; /* Dark Slate */
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    height: 720px;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px;
+    position: relative;
+    width: 1280px;
+    border: 1px solid #1e293b;
+}
+
+/* Background Abstract Accents */
+.slide-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.slide-container > * { position: relative; z-index: 2; }
+
+/* TYPOGRAPHY */
+h1, h2, h3, .slide-title {
+    font-family: 'Rajdhani', sans-serif;
+    color: #f1f5f9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.slide-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-left: 5px solid #39ff14; /* Neon Green Accent */
+    padding-left: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+p, li, td, th, .didactic-intro {
+    color: #cbd5e1;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* NEW: Didactic Intro Styling */
+.didactic-intro {
+    font-size: 20px;
+    color: #94a3b8;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 20px;
+    font-weight: 300;
+}
+
+/* NEW: Source Badge */
+.source-badge {
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    font-family: 'Urbanist', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+}
+
+/* NEW: Strategic Insight Interactive Box */
+.insight-box {
+    margin-top: 20px;
+    background: linear-gradient(45deg, rgba(57, 255, 20, 0.05), rgba(14, 165, 233, 0.05));
+    border: 1px dashed #39ff14;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: help;
+    transition: all 0.3s ease;
+    position: relative;
+}
+.insight-box:hover {
+    background: rgba(57, 255, 20, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(57, 255, 20, 0.2);
+}
+.insight-header {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: #39ff14;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.insight-content {
+    font-size: 16px;
+    color: #e2e8f0;
+    margin-top: 10px;
+    display: none; /* Hidden by default */
+    animation: fadeIn 0.3s ease-in;
+}
+.insight-box:hover .insight-content {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ACCENT COLORS */
+.highlight { color: #39ff14; font-weight: 700; } /* Neon Green */
+.secondary-highlight { color: #0ea5e9; font-weight: 700; } /* Sky Blue */
+
+/* LAYOUTS */
+
+/* Title Slide */
+.title-layout {
+    text-align: center;
+    z-index: 2;
+}
+.title-layout h1 {
+    font-size: 72px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.title-layout .subtitle {
+    font-size: 24px;
+    color: #39ff14;
+    font-weight: 500;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+.title-layout .meta {
+    margin-top: 40px;
+    font-size: 16px;
+    color: #64748b;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    display: inline-block;
+}
+
+/* Two Column */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    height: 100%;
+    align-items: center;
+}
+.content-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+/* Bleed Image Right */
+.bleed-image-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Equal split */
+    padding: 0;
+    align-items: start;
+}
+.bleed-image-layout .content-container {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+.bleed-image-layout .image-container {
+    height: 100%;
+    width: 100%;
+}
+.bleed-image-layout img.bleed-image-side {
+    width: 100%;
+    height: 100%;
+    max-height: 720px; /* Constraint */
+    object-fit: cover;
+}
+
+/* Tiles & Grid */
+.tiled-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+.tile {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+.tile .icon {
+    font-size: 32px;
+    color: #39ff14;
+    margin-bottom: 15px;
+}
+.tile h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+}
+
+/* Foresight Matrix (Custom Grid) */
+.matrix-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    height: 500px;
+    width: 100%;
+}
+.matrix-quadrant {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.matrix-quadrant::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+.q1::after { background: #39ff14; } /* High/High */
+.q2::after { background: #0ea5e9; } /* Low/High */
+.q3::after { background: #f59e0b; } /* High/Low */
+.q4::after { background: #ef4444; } /* Low/Low */
+
+/* CLA Table Style */
+.cla-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.cla-table th {
+    background-color: #39ff14;
+    color: #000;
+    padding: 15px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    text-align: left;
+}
+.cla-table td {
+    background-color: rgba(255,255,255,0.05);
+    border-bottom: 1px solid #334155;
+    padding: 20px;
+    vertical-align: top;
+}
+.cla-table td:first-child {
+    font-weight: 700;
+    color: #39ff14;
+    width: 25%;
+}
+
+/* Charts */
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin-top: 20px;
+}
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.bar-label {
+    width: 180px;
+    text-align: right;
+    font-size: 16px;
+    color: #94a3b8;
+}
+.bar-track {
+    flex-grow: 1;
+    background: #334155;
+    height: 24px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0ea5e9, #39ff14);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 14px;
+    color: #000;
+    font-weight: 700;
+}
+
+/* Bullet Points with Style */
+.styled-list ul {
+    list-style: none;
+    padding: 0;
+}
+.styled-list li {
+    margin-bottom: 20px;
+    padding-left: 40px;
+    position: relative;
+}
+.styled-list li::before {
+    content: '\f054'; /* fa-chevron-right */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #39ff14;
+    position: absolute;
+    left: 0;
+    top: 2px;
+}
+
+/* Full Background Overlay */
+.overlay-content {
+    background: rgba(15, 23, 42, 0.85);
+    padding: 40px;
+    border-radius: 12px;
+    border-left: 5px solid #39ff14;
+    max-width: 800px;
+    backdrop-filter: blur(10px);
+}
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide-container full-bg-image" id="slide1" style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('http://googleusercontent.com/image_collection/image_retrieval/14584323083739623350'); background-size: cover; background-position: center;">
+    <div class="title-layout">
+        <h1>O Horizonte das<br>Terras Raras</h1>
+        <p class="subtitle">2025-2035: Inteligência Estratégica & Soberania Industrial</p>
+        <div class="meta">
+            <span>Dinâmicas Geopolíticas | Nova Ordem Mineral | O Papel do Brasil</span>
+        </div>
+        <!-- Didactic Note for Title -->
+        <p style="margin-top: 30px; font-size: 18px; color: #94a3b8; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <i class="fa-solid fa-circle-info" style="color:#39ff14; margin-right:8px;"></i>
+            Este relatório analisa como minerais invisíveis aos olhos, mas essenciais para a tecnologia, estão redefinindo o poder global e onde o Brasil se encaixa nesse novo tabuleiro.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 2: Context - The Great Acceleration -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">A Grande Aceleração Mineral <span class="source-badge">Fonte: IEA 2024 / CSIS</span></h2>
+    <p class="didactic-intro">
+        Vivemos uma mudança de era: a segurança de ter o material (acesso) tornou-se mais importante do que quanto ele custa. Sem terras raras, não existem caças F-35 nem carros elétricos eficientes.
+    </p>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div class="styled-list">
+                    <ul>
+                        <li><strong class="highlight">Paradigma de Segurança:</strong> Países preferem pagar mais caro para ter fornecedores confiáveis (Friendshoring) do que depender de rivais.</li>
+                        <li><strong class="highlight">O "Fosso" Chinês:</strong> A China não apenas extrai; ela detém o "know-how" de como separar e processar esses elementos quimicamente complexos.</li>
+                        <li><strong class="secondary-highlight">Oportunidade Brasil:</strong> Temos a geologia certa, mas nos falta a fábrica. O desafio é deixar de vender "terra" para vender "tecnologia".</li>
+                    </ul>
+                </div>
+                
+                <!-- Interactive Insight -->
+                <div class="insight-box">
+                    <div class="insight-header"><i class="fa-solid fa-lightbulb"></i> Insight Estratégico (Passe o mouse)</div>
+                    <div class="insight-content">
+                        O Brasil corre o risco de repetir o Ciclo do Ouro: exportar a riqueza bruta enquanto outros países lucram com a tecnologia. A janela para verticalizar é até 2030.
+                    </div>
+                </div>
+            </div>
+            <div class="image-wrapper" style="border-radius: 12px; overflow: hidden; border: 1px solid #334155;">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/1656769241137544213" style="width: 100%; height: 100%; object-fit: cover;" alt="Turbinas eólicas">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Geopolitical Chessboard -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">O Tabuleiro Geopolítico (2025) <span class="source-badge">Fonte: MOFCOM China / Briefings 2025</span></h2>
+    <p class="didactic-intro">
+        Em 2025, a mineração virou arma de guerra. A China restringiu exportações não porque faltava minério, mas para pressionar politicamente o Ocidente.
+    </p>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-ban"></i></div>
+                <h3>Controles de Exportação</h3>
+                <p>A China aplicou a regra <em>FDPR Inversa</em>: se um produto usa tecnologia de terras raras chinesa, Pequim pode vetar sua venda global. Isso paralisou cadeias produtivas.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-handshake-simple"></i></div>
+                <h3>A "Trégua" de Novembro</h3>
+                <p>O acordo Xi-Trump foi um alívio temporário. A China baixou os preços artificialmente para que novas minas no Brasil e EUA falissem por não conseguirem competir.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Diplomacia do Recurso</h3>
+                <p>As terras raras são o novo petróleo. Países consumidores (Alemanha, Japão) buscam desesperadamente parceiros fora do eixo chinês.</p>
+            </div>
+        </div>
+        
+        <div class="insight-box" style="margin-top: 20px;">
+            <div class="insight-header"><i class="fa-solid fa-chess-knight"></i> Jogada de Mestre</div>
+            <div class="insight-content">
+                Ao baixar os preços após a trégua ("Preços Predatórios"), a China mantém o mundo viciado em seus minerais baratos, sabotando o financiamento de projetos rivais.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Anatomy of Monopoly (Data) -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Onde está o Gargalo? <span class="source-badge">Dados: USGS 2025</span></h2>
+    <p class="didactic-intro">
+        Não basta ter a mina. O poder real reside na capacidade de transformar a rocha bruta em óxidos de alta pureza e, finalmente, em ímãs.
+    </p>
+    <div class="content-area">
+        <div class="chart-container">
+            <div class="bar-row">
+                <div class="bar-label">Mineração (Extração)</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 69.2%;">69.2% (China)</div></div>
+                <span style="margin-left: 10px; font-size: 14px; color: #64748b;">Outros extraem, mas enviam p/ China.</span>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Refino & Separação</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 90%; background: linear-gradient(90deg, #f59e0b, #ef4444);">~90% (O Grande Gargalo)</div></div>
+                <span style="margin-left: 10px; font-size: 14px; color: #64748b;">Alta complexidade química.</span>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Fabricação de Ímãs</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 92%;">92%</div></div>
+                <span style="margin-left: 10px; font-size: 14px; color: #64748b;">Valor agregado final.</span>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Terras Raras Pesadas</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 99%; background: linear-gradient(90deg, #ef4444, #b91c1c);">99% (Monopólio Crítico)</div></div>
+                <span style="margin-left: 10px; font-size: 14px; color: #64748b;">Essencial para Defesa/EVs.</span>
+            </div>
+        </div>
+
+        <div class="insight-box">
+            <div class="insight-header"><i class="fa-solid fa-magnifying-glass-chart"></i> Análise de Vulnerabilidade</div>
+            <div class="insight-content">
+                O Ocidente pode até abrir minas, mas sem refinarias (que são poluidoras e caras), o minério terá que ir para a China de qualquer jeito. O Brasil precisa investir no MEIO da cadeia (Refino).
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: The Science (LREE vs HREE) -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">A Ciência da Escassez</h2>
+    <p class="didactic-intro">
+        Nem todas as terras raras são iguais. As "Pesadas" são as vitaminas que permitem que os ímãs funcionem sob o calor extremo de um motor elétrico.
+    </p>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 12px; border-left: 4px solid #0ea5e9;">
+                <h3>Terras Raras Leves (LREE)</h3>
+                <p style="font-size: 16px; margin-bottom: 10px; color: #94a3b8;">Ex: Lantânio, Cério, Neodímio</p>
+                <hr style="border-color: #334155; margin: 15px 0;">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color:#0ea5e9; margin-right:10px;"></i><strong>Abundância:</strong> Fáceis de achar (Austrália, EUA).</li>
+                    <li><i class="fa-solid fa-check" style="color:#0ea5e9; margin-right:10px;"></i><strong>Uso:</strong> Vidros, catalisadores e ímãs comuns.</li>
+                </ul>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 12px; border-left: 4px solid #39ff14;">
+                <h3>Terras Raras Pesadas (HREE)</h3>
+                <p style="font-size: 16px; margin-bottom: 10px; color: #94a3b8;">Ex: Disprósio (Dy), Térbio (Tb)</p>
+                <hr style="border-color: #334155; margin: 15px 0;">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color:#39ff14; margin-right:10px;"></i><strong>Raridade:</strong> O grande trunfo do Brasil (Argilas Iônicas).</li>
+                    <li><i class="fa-solid fa-check" style="color:#39ff14; margin-right:10px;"></i><strong>Estratégico:</strong> Sem elas, motores de EVs e mísseis pifam se aquecerem.</li>
+                </ul>
+                <div style="margin-top: 15px; font-size: 14px; color: #39ff14; font-weight: 700;">
+                    <i class="fa-solid fa-arrow-right"></i> Vantagem Competitiva Brasileira
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Causal Layered Analysis (CLA) -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Metodologia Foresight: CLA</h2>
+    <p class="didactic-intro">
+        O método CLA (Análise em Camadas Causais) nos ajuda a mergulhar abaixo das manchetes de jornal para entender as causas profundas e culturais da crise.
+    </p>
+    <div class="content-area">
+        <table class="cla-table">
+            <tr>
+                <td>1. Litania<br><span style="font-size:14px; color:#94a3b8; font-weight:400;">(O visível/Manchetes)</span></td>
+                <td>"Preços do Neodímio disparam", "China bloqueia exportações", "Falta chip e ímã na Europa".</td>
+            </tr>
+            <tr>
+                <td>2. Sistemas<br><span style="font-size:14px; color:#94a3b8; font-weight:400;">(As causas técnicas)</span></td>
+                <td>Dependência de cadeias "Just-in-Time" (sem estoque). Falta de engenheiros metalúrgicos no Ocidente. Leis ambientais que dificultam novas minas.</td>
+            </tr>
+            <tr>
+                <td>3. Visão de Mundo<br><span style="font-size:14px; color:#94a3b8; font-weight:400;">(Ideologias)</span></td>
+                <td>Globalização vs. Nacionalismo. A China vê minerais como poder estatal; o Ocidente via como mercadoria barata de mercado livre.</td>
+            </tr>
+            <tr>
+                <td>4. Mito/Metáfora<br><span style="font-size:14px; color:#94a3b8; font-weight:400;">(O inconsciente coletivo)</span></td>
+                <td><em>"A Nova Guerra Fria é Verde"</em>. A crença de que o controle da tabela periódica ditará a supremacia do século 21.</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Slide 7: Spotlight Goiás - Bleed Image Layout -->
+<div class="slide-container bleed-image-layout" id="slide7">
+    <div class="content-container">
+        <h2 class="slide-title">Spotlight: Goiás <span class="source-badge">Serra Verde / DFC USA</span></h2>
+        <p class="didactic-intro">
+            Goiás abriga a "joia da coroa": a Mina de Serra Verde. É um dos poucos lugares na Terra fora da China que possui as terras raras pesadas em um tipo de solo fácil de escavar.
+        </p>
+        <div class="content-area">
+            <h3>Mineração Serra Verde (Minaçu)</h3>
+            <div class="styled-list" style="margin-top: 20px;">
+                <ul>
+                    <li><strong>Geologia Favorável:</strong> Argilas Iônicas. Diferente da rocha dura, aqui o minério é extraído com "básicos de química", sem explosivos pesados.</li>
+                    <li><strong>Apoio Americano:</strong> Recebeu US$ 465 milhões dos EUA, provando que Washington vê Goiás como estratégico para sua defesa nacional.</li>
+                    <li><strong>O Desafio Logístico:</strong> Ainda precisamos enviar o material para ser separado na Ásia. A meta é trazer essa etapa para o Brasil.</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                <div class="insight-header"><i class="fa-solid fa-crosshairs"></i> Ponto Crítico</div>
+                <div class="insight-content">
+                    Enquanto Goiás exportar concentrado e não o ímã pronto, estamos transferindo nossa riqueza estratégica. A industrialização local é urgente.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="http://googleusercontent.com/image_collection/image_retrieval/4972518806981984944" alt="Operação sustentável em Goiás">
+    </div>
+</div>
+
+<!-- Slide 8: Brazil's Project Map -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">O Mapa do Tesouro Brasileiro</h2>
+    <p class="didactic-intro">
+        O Brasil não tem apenas um projeto, mas um ecossistema emergente. De Poços de Caldas à Bahia, diferentes empresas tentam resolver o quebra-cabeça da produção.
+    </p>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-mountain"></i></div>
+                <h3>Meteoric Resources (MG)</h3>
+                <p><strong>Projeto Caldeira:</strong> Um gigante em potencial em Poços de Caldas. Promete baixo custo, mas enfrenta o desafio de operar em uma zona turística e ambientalmente sensível.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-flask"></i></div>
+                <h3>Brazilian Rare Earths (BA)</h3>
+                <p><strong>Rocha da Rocha:</strong> Na Bahia, a aposta é na monazita de teor altíssimo. A proximidade com o Polo Petroquímico de Camaçari facilita o acesso a produtos químicos industriais.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-industry"></i></div>
+                <h3>MagBras (MG)</h3>
+                <p><strong>A Fábrica:</strong> Iniciativa da FIEMG/SENAI para fazer o ímã final. É o elo que falta para conectar a mina ao motor do carro elétrico nacional.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Futures Wheel (Foresight) -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Roda de Futuros: E se der certo?</h2>
+    <p class="didactic-intro">
+        Esta ferramenta nos ajuda a visualizar as consequências em cascata. Se o Brasil conseguir verticalizar (produzir o ímã aqui), o que acontece depois?
+    </p>
+    <div class="content-area">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 30px; height: 100%;">
+            <!-- Center Node -->
+            <div style="background: #39ff14; color: #000; padding: 30px; border-radius: 50%; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; box-shadow: 0 0 30px rgba(57, 255, 20, 0.3); z-index: 2; font-size: 18px;">
+                VERTICALIZAÇÃO<br>INDUSTRIAL NO BRASIL
+            </div>
+            
+            <!-- 1st Order Consequences -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="background: #1e293b; padding: 15px; border-left: 3px solid #0ea5e9; width: 300px;">
+                    <strong>1ª Ordem (Imediata):</strong><br>Necessidade massiva de químicos e engenheiros especializados (Boom educacional).
+                </div>
+                <div style="background: #1e293b; padding: 15px; border-left: 3px solid #0ea5e9; width: 300px;">
+                    <strong>1ª Ordem (Imediata):</strong><br>Parcerias tecnológicas com Japão/Coreia para aprender a refinar.
+                </div>
+            </div>
+
+            <!-- 2nd Order Consequences -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="background: #1e293b; padding: 15px; border-left: 3px solid #f59e0b; width: 300px;">
+                    <strong>2ª Ordem (Longo Prazo):</strong><br>Montadoras de Carros Elétricos (BYD, GWM, Tesla) abrem fábricas de motores no Brasil.
+                </div>
+                <div style="background: #1e293b; padding: 15px; border-left: 3px solid #f59e0b; width: 300px;">
+                    <strong>2ª Ordem (Geopolítica):</strong><br>Brasil ganha assento privilegiado em negociações globais como "fiador da transição verde".
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Scenarios 2x2 Matrix -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">Cenários Futuros (2030-2035)</h2>
+    <p class="didactic-intro">
+        Cruzando duas incertezas (Nível de Tecnologia x Cooperação Global), desenhamos quatro futuros possíveis para o Brasil.
+    </p>
+    <div class="content-area">
+        <div class="matrix-container">
+            <div class="matrix-quadrant q1">
+                <h3 class="highlight">1. Hub Atlântico (Otimista)</h3>
+                <p>O Brasil domina o processamento e o mundo coopera. Viramos o fornecedor premium de ímãs "verdes" e éticos para o Ocidente.</p>
+                <div class="insight-box" style="margin-top:10px; padding:10px;"><small>Requer: Investimento em Refino + Diplomacia.</small></div>
+            </div>
+            <div class="matrix-quadrant q2">
+                <h3 class="secondary-highlight">2. Pedreira do Mundo</h3>
+                <p>O mundo demanda muito, mas nós falhamos na tecnologia. Continuamos exportando terra barata e importando ímãs caros.</p>
+            </div>
+            <div class="matrix-quadrant q3">
+                <h3 style="color: #f59e0b;">3. Nicho Especializado</h3>
+                <p>Mundo fragmentado. Focamos apenas em minerais ultra-caros para defesa (mísseis/drones), abandonando o mercado de massa.</p>
+            </div>
+            <div class="matrix-quadrant q4">
+                <h3 style="color: #ef4444;">4. Ruptura e Estagnação</h3>
+                <p>Problemas ambientais travam as minas. China derruba preços para quebrar nossas empresas. O setor não decola.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Challenges & ESG -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">O Desafio Invisível: Radioatividade <span class="source-badge">Normas CNEN/IBAMA</span></h2>
+    <p class="didactic-intro">
+        Terras raras costumam "andar juntas" com Urânio e Tório na natureza. O desafio não é técnico, é regulatório: como minerar sem gerar medo ou dano ambiental?
+    </p>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="image-wrapper" style="height: 400px; border-radius: 12px; overflow: hidden;">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/2325012074732999898" style="width: 100%; height: 100%; object-fit: cover;" alt="Laboratório de análise">
+            </div>
+            <div>
+                <h3>O Dilema NORM/TENORM</h3>
+                <p style="font-size: 16px; color: #94a3b8; margin-bottom: 20px;">
+                    <em>NORM = Material Radioativo de Ocorrência Natural.</em>
+                </p>
+                <div class="styled-list">
+                    <ul>
+                        <li><strong class="highlight">Licença Social:</strong> Em Poços de Caldas, o medo de contaminação da água (turismo termal) gera resistência do Ministério Público.</li>
+                        <li><strong class="highlight">Burocracia Dupla:</strong> A empresa precisa agradar o IBAMA (Meio Ambiente) e a CNEN (Nuclear). Isso atrasa projetos em anos.</li>
+                        <li><strong class="secondary-highlight">Solução Estratégica:</strong> Criar uma "Via Rápida" regulatória para terras raras com baixíssima radiação, diferenciando-as de minas de Urânio.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Strategic Roadmap -->
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title">Roadmap: O Caminho das Pedras</h2>
+    <p class="didactic-intro">
+        Para chegar ao "Cenário Otimista" em 2035, passos concretos precisam ser dados agora. Não existe salto mágico, existe construção de capacidade.
+    </p>
+    <div class="content-area">
+        <div class="tiled-content" style="align-items: center;">
+            <div class="tile" style="border-top: 5px solid #39ff14;">
+                <h3>2025-2026 (A Base)</h3>
+                <p>Garantir que a Mina de Serra Verde opere a plena capacidade e destravar os licenciamentos ambientais em Minas Gerais com segurança jurídica.</p>
+            </div>
+            <div class="tile" style="border-top: 5px solid #0ea5e9;">
+                <h3>2027-2030 (A Indústria)</h3>
+                <p>Inaugurar a primeira fábrica comercial de ímãs (MagBras) e comissionar uma refinaria capaz de separar Terras Raras Pesadas no Brasil.</p>
+            </div>
+            <div class="tile" style="border-top: 5px solid #f59e0b;">
+                <h3>2035 (A Soberania)</h3>
+                <p>Ter motores elétricos nacionais (WEG, montadoras) usando 100% de ímãs brasileiros. O Brasil como player indispensável da OTAN e do Sul Global.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: Conclusion -->
+<div class="slide-container full-bg-image" id="slide13" style="background-image: linear-gradient(rgba(5, 5, 5, 0.8), rgba(5, 5, 5, 0.9)), url('http://googleusercontent.com/image_collection/image_retrieval/8342906035026244079'); background-size: cover;">
+    <div class="overlay-content">
+        <h2 style="font-size: 50px; color: #fff; margin-bottom: 20px;">A Encruzilhada Histórica</h2>
+        <p style="font-size: 24px; color: #cbd5e1;">O Brasil tem a "mão" de cartas perfeita: Argilas Iônicas, energia limpa e paz geopolítica.</p>
+        <br>
+        <p class="didactic-intro" style="border: none; color: #94a3b8;">
+            A escolha é política e industrial: seremos a fazenda de minérios do mundo ou a fábrica do futuro? A resposta depende da integração entre mineração, ciência e diplomacia.
+        </p>
+        <div style="margin-top: 30px; border-top: 1px solid #39ff14; padding-top: 15px; color: #39ff14;">
+            <i class="fa-solid fa-flag"></i> <strong>Missão 2035:</strong> Soberania via Industrialização.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 14: Q&A -->
+<div class="slide-container" id="slide14">
+    <div class="content-area" style="text-align: center;">
+        <h2 style="font-size: 80px; color: #39ff14;">Próximos Passos?</h2>
+        <p style="font-size: 24px;">Relatório de Inteligência Estratégica 2025-2035</p>
+        <p style="margin-top: 20px; font-size: 18px; color: #94a3b8;">Elaborado com metodologias de Foresight Estratégico.</p>
+        <div style="margin-top: 40px; color: #64748b;">
+            <i class="fa-solid fa-envelope"></i> intelligence@brazil-rare-earths-outlook.br
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+```
